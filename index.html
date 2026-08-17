@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantly — Privacy policy</title>
+<style>
+body{max-width:720px;margin:3rem auto;padding:0 1.25rem;font:16px/1.6 -apple-system,Segoe UI,Roboto,sans-serif;color:#1a1a1a}
+h1{font-size:1.6rem} h2{font-size:1.15rem;margin-top:2rem} code{background:#f4f4f4;padding:.1em .3em;border-radius:3px}
+</style>
+</head>
+<body>
+<h1>Privacy policy</h1>
+
+<p>Effective for the Quantly app on the Shopify App Store.</p>
+
+<h2>What we store</h2>
+
+<ul>
+<li><strong>Your shop&#x27;s session.</strong> When you install the app, Shopify issues an offline access token scoped to <code>write_products</code>. We store that token together with your shop domain and the granted scope, so the app can act on your store without asking you to log in again. We do not request or store online (staff-identity) session data — no merchant staff name, email, or user ID is collected.</li>
+<li><strong>Your rule data.</strong> Every minimum-quantity, case-pack, maximum-quantity, and minimum-subtotal rule you create is written to a single app-owned JSON metafield (<code>$app:moq</code> / <code>rule</code>) on the product or variant it applies to. That metafield lives in your own Shopify store&#x27;s data, not in a separate database we control beyond the session record above.</li>
+</ul>
+
+<h2>What we do not store</h2>
+
+<ul>
+<li>No customer data. The app does not read, store, or process shopper names, emails, addresses, order history, or any other customer information. The validation function that enforces your rules reads only cart quantities, product/variant metafields, and cart cost at checkout time — it does not persist anything.</li>
+<li>No analytics, tracking, or marketing data. This app ships no analytics, email, or notification features.</li>
+<li>No payment or financial data.</li>
+</ul>
+
+<h2>Access scope</h2>
+
+<p>The app requests <code>write_products</code> only — the minimum scope needed to read and write rule metafields on products and variants. It does not request customer, order, or company data scopes.</p>
+
+<h2>GDPR compliance webhooks</h2>
+
+<p>The app implements Shopify&#x27;s three mandatory compliance webhooks:</p>
+
+<ul>
+<li><code>customers/data_request</code> — acknowledged; the app holds no customer data to return.</li>
+<li><code>customers/redact</code> — acknowledged; the app holds no customer data to redact.</li>
+<li><code>shop/redact</code> — on receipt, any session data stored for the shop is removed.</li>
+</ul>
+
+<p>All three webhook handlers verify the request&#x27;s HMAC signature and reject unverified requests with an HTTP 401 before processing.</p>
+
+<h2>Data retention</h2>
+
+<p>Session and rule data persist only while the app is installed. Uninstalling the app (which fires <code>app/uninstalled</code>) stops the app from acting on your store; the <code>shop/redact</code> webhook clears the retained session record.</p>
+
+<h2>Contact</h2>
+
+<p>Questions about this policy or a data request: contact the app&#x27;s support address listed on its Shopify App Store page.</p>
+
+</body>
+</html>
