@@ -17,33 +17,54 @@ h1{font-size:1.6rem} h2{font-size:1.15rem;margin-top:2rem} code{background:#f4f4
 <h2>What we store</h2>
 
 <ul>
-<li><strong>Your shop&#x27;s session.</strong> When you install the app, Shopify issues an offline access token scoped to <code>write_products</code>. We store that token together with your shop domain and the granted scope, so the app can act on your store without asking you to log in again. We do not request or store online (staff-identity) session data — no merchant staff name, email, or user ID is collected.</li>
-<li><strong>Your rule data.</strong> Every minimum-quantity, case-pack, maximum-quantity, and minimum-subtotal rule you create is written to a single app-owned JSON metafield (<code>$app:moq</code> / <code>rule</code>) on the product or variant it applies to. That metafield lives in your own Shopify store&#x27;s data, not in a separate database we control beyond the session record above.</li>
+
+<li><strong>Your shop's session.</strong> When you install the app, Shopify issues an offline access token for the scopes listed below. We store that token together with your shop domain and the granted scopes, so the app can act on your store without asking you to log in again. We do not request or store online (staff-identity) session data: no merchant staff name, email or user ID is collected.</li>
+
+<li><strong>Your rule data.</strong> Each rule you create is written to app-owned JSON metafields in your own Shopify store: on the product or variant it applies to (<code>$app:moq</code> / <code>rule</code>), and, for collection rules and checkout settings, on the app's checkout validation and on your shop. A rule limited to chosen B2B companies stores those companies' IDs. This data lives in your store, not in a separate database we control beyond the session record above.</li>
+
 </ul>
 
 <h2>What we do not store</h2>
 
 <ul>
-<li>No customer data. The app does not read, store, or process shopper names, emails, addresses, order history, or any other customer information. The validation function that enforces your rules reads only cart quantities, product/variant metafields, and cart cost at checkout time — it does not persist anything.</li>
-<li>No analytics, tracking, or marketing data. This app ships no analytics, email, or notification features.</li>
+
+<li>No customer data. The app does not store shopper names, emails, addresses, order history or any other customer information. At checkout, the validation function reads the cart's quantities and cost, your rule metafields, the PO number field, whether the buyer holds the customer tags your rules use, and the ID of the B2B company the buyer is ordering for. It uses them to decide whether the order meets your rules and persists nothing.</li>
+
+<li>No analytics, tracking or marketing data.</li>
+
 <li>No payment or financial data.</li>
+
 </ul>
 
-<h2>Access scope</h2>
+<h2>Access scopes</h2>
 
-<p>The app requests <code>write_products</code> only — the minimum scope needed to read and write rule metafields on products and variants. It does not request customer, order, or company data scopes.</p>
+<ul>
+
+<li><code>write_products</code>: read and write rule metafields on products and variants.</li>
+
+<li><code>write_validations</code>: create and enable the app's checkout validation.</li>
+
+<li><code>read_companies</code>: list your B2B companies (ID and name) in the rule editor, so you can choose which companies a rule applies to. Company data is read when the rule editor loads and is not stored, except the IDs of companies you choose for a rule.</li>
+
+</ul>
+
+<p>The app does not request customer or order scopes.</p>
 
 <h2>GDPR compliance webhooks</h2>
 
-<p>The app implements Shopify&#x27;s three mandatory compliance webhooks:</p>
+<p>The app implements Shopify's three mandatory compliance webhooks:</p>
 
 <ul>
-<li><code>customers/data_request</code> — acknowledged; the app holds no customer data to return.</li>
-<li><code>customers/redact</code> — acknowledged; the app holds no customer data to redact.</li>
-<li><code>shop/redact</code> — on receipt, any session data stored for the shop is removed.</li>
+
+<li><code>customers/data_request</code>: acknowledged; the app holds no customer data to return.</li>
+
+<li><code>customers/redact</code>: acknowledged; the app holds no customer data to redact.</li>
+
+<li><code>shop/redact</code>: on receipt, any session data stored for the shop is removed.</li>
+
 </ul>
 
-<p>All three webhook handlers verify the request&#x27;s HMAC signature and reject unverified requests with an HTTP 401 before processing.</p>
+<p>All three webhook handlers verify the request's HMAC signature and reject unverified requests with an HTTP 401 before processing.</p>
 
 <h2>Data retention</h2>
 
@@ -51,7 +72,6 @@ h1{font-size:1.6rem} h2{font-size:1.15rem;margin-top:2rem} code{background:#f4f4
 
 <h2>Contact</h2>
 
-<p>Questions about this policy or a data request: contact the app&#x27;s support address listed on its Shopify App Store page.</p>
-
+<p>Questions about this policy or a data request: contact the app's support address listed on its Shopify App Store page.</p>
 </body>
 </html>
