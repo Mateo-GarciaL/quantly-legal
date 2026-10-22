@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantly · Review fixes</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../demo/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1e295c;--navy-deep:#0d132e;--ink:#f4f7ff;--muted:#aab6dc;--amber:#ffb020;--card:rgba(255,255,255,.05);--line:rgba(255,255,255,.1)}
+*{box-sizing:border-box}
+html{background:var(--navy-deep)}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;
+  background:radial-gradient(900px 500px at 85% -10%,rgba(255,176,32,.22),transparent 60%),linear-gradient(180deg,var(--navy) 0%,var(--navy-deep) 70%);min-height:100vh}
+.wrap{max-width:1000px;margin:0 auto;padding:48px 24px 72px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}
+.brand{display:flex;align-items:center;gap:14px;color:inherit;text-decoration:none}
+.brand img{width:52px;height:52px;border-radius:13px}
+.brand strong{display:block;font-size:22px;font-weight:800;letter-spacing:-.02em}
+.brand small{color:var(--muted);font-size:13px}
+h1{font-size:clamp(28px,4vw,40px);letter-spacing:-.03em;margin:0 0 10px}
+.lead{color:var(--muted);font-size:17px;line-height:1.55;margin:0 0 36px;max-width:760px}
+section{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;margin-bottom:22px;scroll-margin-top:24px}
+.tag{display:inline-block;font-size:12px;font-weight:700;color:var(--navy-deep);background:var(--amber);border-radius:7px;padding:4px 9px;margin-bottom:10px}
+h2{font-size:20px;margin:0 0 8px;letter-spacing:-.01em}
+p{line-height:1.6;color:#d6ddf3;margin:0 0 14px}
+ul{margin:0 0 16px;padding-left:20px;color:#d6ddf3;line-height:1.6}
+.player{border-radius:12px;overflow:hidden;background:#000;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+video{display:block;width:100%;height:auto;aspect-ratio:16/9}
+.btn{display:inline-flex;color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:9px 14px}
+.btn:hover{border-color:rgba(255,176,32,.5)}
+@media (max-width:600px){.wrap{padding:32px 16px 56px}section{padding:18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="../demo/"><img src="../demo/icon.png" alt="" width="52" height="52"><span><strong>Quantly</strong><small>MOQ &amp; Case Packs</small></span></a>
+    <a class="btn" href="../demo/">Product demo</a>
+  </header>
+
+  <h1>Fixes for the review comments</h1>
+  <p class="lead">Each section answers one comment from the App Store review, with a screen recording from a fresh development store (quantly-review-test) on the current release.</p>
+
+  <section id="ui">
+    <span class="tag">2.1.3</span>
+    <h2>The app opens into its interface</h2>
+    <p>The 503 and "APPLICATION LOADING" screen came from the old host going to sleep. The app now runs on Cloudflare Workers and answers in well under a second.</p>
+    <ul>
+      <li>On install the app opens directly on its rules screen, with checkout enforcement already active.</li>
+      <li>No loading surface and no web errors.</li>
+    </ul>
+    <div class="player"><video controls playsinline preload="metadata" poster="proof-install.jpg" src="proof-install.mp4"></video></div>
+  </section>
+
+  <section id="pricing">
+    <span class="tag">1.2.2</span>
+    <h2>Shopify App Pricing</h2>
+    <p>Billing now uses Shopify App Pricing with two public plans: Free, and quantly ($19/month or $190/year, 7-day trial). "See plans" in the app opens Shopify's plan selection page; approving a plan returns to the app, which reads the subscription and unlocks the paid features.</p>
+    <ul>
+      <li>Free is a real plan, so a store without a subscription can use the app.</li>
+      <li>The app never forces a redirect to the plan page.</li>
+    </ul>
+    <div class="player"><video controls playsinline preload="metadata" poster="proof-plans.jpg" src="proof-plans.mp4"></video></div>
+  </section>
+
+  <section id="reinstall">
+    <span class="tag">2.1.1</span>
+    <h2>No 404 on the plan page or after reinstalling</h2>
+    <p>The 404 came from a forced redirect to the plan page for stores without a subscription. That redirect is removed. After uninstalling and installing again the app opens normally, and the plan page loads from "See plans". Both are shown in the recordings above.</p>
+    <a class="btn" href="#ui">Reinstall recording ↑</a>
+  </section>
+</div>
+</body>
+</html>
