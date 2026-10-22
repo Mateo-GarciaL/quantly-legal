@@ -18,9 +18,11 @@ h1{font-size:1.6rem} h2{font-size:1.15rem;margin-top:2rem} code{background:#f4f4
 
 <ul>
 
-<li><strong>Your shop's session.</strong> When you install the app, Shopify issues an offline access token for the scopes listed below. We store that token together with your shop domain and the granted scopes, so the app can act on your store without asking you to log in again. We do not request or store online (staff-identity) session data: no merchant staff name, email or user ID is collected.</li>
+<li><strong>Your shop's session.</strong> When you install the app, Shopify issues an offline access token for the scopes listed below. We store that token together with your shop domain and the granted scopes, so the app can act on your store without asking you to log in again. We do not request or store online (staff-identity) session data: no staff member's name, email or user ID is collected.</li>
 
-<li><strong>Your rule data.</strong> Each rule you create is written to app-owned JSON metafields in your own Shopify store: on the product or variant it applies to (<code>$app:moq</code> / <code>rule</code>), and, for collection rules and checkout settings, on the app's checkout validation and on your shop. A rule limited to chosen B2B companies stores those companies' IDs. This data lives in your store, not in a separate database we control beyond the session record above.</li>
+<li><strong>Your rule data.</strong> Each rule you create is written to app-owned JSON metafields in your own Shopify store: on the product or variant it applies to (<code>$app:moq</code> / <code>rule</code>), and, for collection rules and checkout settings, on the app's checkout validation and on your shop. A rule limited to chosen B2B companies stores those companies' IDs. This data lives in your store, not in a separate database we control beyond the session and contact records described here.</li>
+
+<li><strong>Your store's contact email.</strong> On first use we read your store's name and contact email from Shopify and store them with your admin language and which service emails were sent. We use them only to send emails about the app: a welcome with setup steps, a setup reminder if no rule is saved after three days, plan change confirmations, a notice before a paid trial ends, and a confirmation when you uninstall. No marketing email. Emails are sent from the support Gmail address through Google's Gmail API.</li>
 
 </ul>
 
@@ -60,7 +62,7 @@ h1{font-size:1.6rem} h2{font-size:1.15rem;margin-top:2rem} code{background:#f4f4
 
 <li><code>customers/redact</code>: acknowledged; the app holds no customer data to redact.</li>
 
-<li><code>shop/redact</code>: on receipt, any session data stored for the shop is removed.</li>
+<li><code>shop/redact</code>: on receipt, any session data and contact email stored for the shop are removed.</li>
 
 </ul>
 
@@ -68,7 +70,7 @@ h1{font-size:1.6rem} h2{font-size:1.15rem;margin-top:2rem} code{background:#f4f4
 
 <h2>Data retention</h2>
 
-<p>Session and rule data persist only while the app is installed. Uninstalling the app (which fires <code>app/uninstalled</code>) stops the app from acting on your store; the <code>shop/redact</code> webhook clears the retained session record.</p>
+<p>Uninstalling the app (which fires <code>app/uninstalled</code>) stops the app from acting on your store and deletes the stored session and contact email, after a final email confirming the removal. The <code>shop/redact</code> webhook deletes anything left for the shop. Rule metafields stay in your store until you or Shopify remove them.</p>
 
 <h2>Contact</h2>
 
