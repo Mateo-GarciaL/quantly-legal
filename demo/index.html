@@ -3,24 +3,90 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Quantly demo - MOQ &amp; Case Packs</title>
-<style>body{font-family:Arial,Helvetica,sans-serif;max-width:960px;margin:40px auto;padding:0 20px;color:#16222e}h1{font-size:28px}video{width:100%;border-radius:8px;background:#000}ol{line-height:1.7}</style>
+<title>Quantly demo · Wholesale order rules</title>
+<meta name="description" content="Quantly enforces wholesale ordering rules in the cart and at checkout: case packs, minimums for chosen B2B companies, wholesale-only items and required PO numbers.">
+<link rel="icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#1e295c;--navy-deep:#0d132e;--ink:#f4f7ff;--muted:#aab6dc;
+  --amber:#ffb020;--amber-deep:#d98a06;--card:rgba(255,255,255,.05);--line:rgba(255,255,255,.1);
+}
+*{box-sizing:border-box}
+html{background:var(--navy-deep)}
+body{
+  margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);
+  background:
+    radial-gradient(900px 500px at 85% -10%,rgba(255,176,32,.22),transparent 60%),
+    linear-gradient(180deg,var(--navy) 0%,var(--navy-deep) 70%);
+  min-height:100vh;-webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1080px;margin:0 auto;padding:56px 24px 72px}
+header{display:flex;align-items:center;gap:18px;margin-bottom:28px}
+header img{width:64px;height:64px;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.brand{font-weight:800;font-size:28px;letter-spacing:-.02em;margin:0}
+.brand-sub{margin:2px 0 0;color:var(--muted);font-size:15px}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.08;letter-spacing:-.03em;font-weight:800;margin:0 0 16px;max-width:820px}
+h1 em{font-style:normal;color:var(--amber)}
+.lead{font-size:clamp(17px,2vw,20px);line-height:1.55;color:var(--muted);max-width:720px;margin:0 0 36px}
+.player{
+  position:relative;border-radius:18px;overflow:hidden;background:#000;
+  box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 0 1px var(--line);
+}
+.player video{display:block;width:100%;height:auto;aspect-ratio:16/9}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 56px}
+.pill{font-size:13px;font-weight:600;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 14px}
+.pill.accent{background:rgba(255,176,32,.14);border-color:rgba(255,176,32,.35);color:var(--amber)}
+h2{font-size:22px;letter-spacing:-.01em;margin:0 0 18px}
+.steps{list-style:none;padding:0;margin:0 0 56px;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+.steps li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 20px}
+.num{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:9px;background:var(--amber);color:var(--navy-deep);font-weight:800;font-size:14px;margin-bottom:12px}
+.steps strong{display:block;font-size:15px;margin-bottom:6px;line-height:1.35}
+.steps span{display:block;font-size:14px;line-height:1.5;color:var(--muted)}
+footer{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:24px;color:var(--muted);font-size:14px}
+.btn{display:inline-flex;align-items:center;gap:8px;color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px 16px;transition:border-color .15s,background .15s}
+.btn:hover{border-color:rgba(255,176,32,.5);background:rgba(255,176,32,.08)}
+.btn:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+@media (max-width:600px){.wrap{padding:36px 16px 56px}header img{width:52px;height:52px}.meta{margin-bottom:40px}}
+</style>
 </head>
 <body>
-<h1>Quantly &mdash; MOQ &amp; Case Packs</h1>
-<p>Product demo (2:20): wholesale order rules for stores that sell retail and B2B.</p>
-<video controls preload="metadata" src="quantly-demo.mp4">
-</video>
-<h2>What the video shows</h2>
-<ol>
-<li>A rule limited to chosen B2B companies, wholesale-only, with a required PO number.</li>
-<li>Every rule, who it applies to and its messages in one list.</li>
-<li>Company buyers fill a case of 6 across variants on the product page.</li>
-<li>At checkout each broken limit shows its own message.</li>
-<li>Guests and retail buyers cannot add wholesale-only items.</li>
-</ol>
-<p>
-<a href="/quantly-legal/">Privacy policy</a>
-</p>
+<div class="wrap">
+  <header>
+    <img src="icon.png" alt="" width="64" height="64">
+    <div>
+      <p class="brand">Quantly</p>
+      <p class="brand-sub">MOQ &amp; Case Packs</p>
+    </div>
+  </header>
+
+  <h1>Wholesale order rules that hold at <em>checkout</em>.</h1>
+  <p class="lead">Case packs, minimums for chosen B2B companies, wholesale-only items and required PO numbers, enforced in the cart and at checkout. Built on Shopify's native B2B. No theme code edits.</p>
+
+  <div class="player">
+    <video controls playsinline preload="metadata" poster="poster.jpg" src="quantly-demo.mp4"></video>
+  </div>
+  <div class="meta">
+    <span class="pill accent">1:12 product demo</span>
+    <span class="pill">Recorded live on a development store</span>
+    <span class="pill">English and Spanish</span>
+  </div>
+
+  <h2>What you'll see</h2>
+  <ol class="steps">
+    <li><div class="num">1</div><strong>Mixed cases</strong><span>A buyer fills a case of 6 across two variants and adds it in one click.</span></li>
+    <li><div class="num">2</div><strong>Rules per company</strong><span>A rule limited to one B2B company, made wholesale-only, with a PO number required.</span></li>
+    <li><div class="num">3</div><strong>Wholesale-only</strong><span>Guests and retail buyers are refused the item before it reaches the cart.</span></li>
+    <li><div class="num">4</div><strong>PO at checkout</strong><span>The company buyer can't submit without a PO number; with one, the order goes through.</span></li>
+    <li><div class="num">5</div><strong>Buyer's language</strong><span>Cart notice and checkout messages shown in Spanish to a Spanish-speaking buyer.</span></li>
+  </ol>
+
+  <footer>
+    <span>Quantly · Wholesale order rules for Shopify</span>
+    <a class="btn" href="/quantly-legal/">Privacy policy <span aria-hidden="true">→</span></a>
+  </footer>
+</div>
 </body>
 </html>
